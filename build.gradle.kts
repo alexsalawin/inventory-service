@@ -25,9 +25,6 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-security")
 
-    // --- Feign Client ---
-    implementation("org.springframework.cloud:spring-cloud-starter-openfeign:4.0.6")
-
     // --- Circuit Breaker (Resilience4j) ---
     implementation("io.github.resilience4j:resilience4j-spring-boot3:2.0.2")
 
@@ -51,8 +48,13 @@ dependencies {
     implementation("io.grpc:grpc-netty-shaded:1.59.0")
     implementation("io.grpc:grpc-protobuf:1.59.0")
     implementation("io.grpc:grpc-stub:1.59.0")
+    implementation("net.devh:grpc-spring-boot-starter:2.15.0.RELEASE")
+    compileOnly("javax.annotation:javax.annotation-api:1.3.2")
 
-    // --- Testing ---
+    // --- WebClient ---
+    implementation("org.springframework.boot:spring-boot-starter-webflux")
+
+            // --- Testing ---
     testImplementation("org.springframework.boot:spring-boot-starter-test") {
         exclude(group = "org.junit.vintage", module = "junit-vintage-engine")
     }
