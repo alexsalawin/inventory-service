@@ -1,0 +1,17 @@
+shipbob:
+  api:
+    base-url: https://api.shipbob.com
+    token: YOUR_SHIPBOB_PAT
+
+resilience4j:
+  retry:
+    instances:
+      shipbobRetry:
+        max-attempts: 3
+        wait-duration: 2s
+  circuitbreaker:
+    instances:
+      shipbobCircuit:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
